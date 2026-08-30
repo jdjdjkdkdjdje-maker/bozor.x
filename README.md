@@ -96,10 +96,21 @@ GET  /api/report.md             hisobot
 ## Android (APK) va CI
 
 ```
-android/                     WebView qobig'i (AndroidX/Kotlin yo'q, depsiz)
-.github/workflows/apk.yml    Gradle + Android SDK → bozor-copilot.apk → GitHub Release
-.github/workflows/checks.yml selftest + gate_matrix + UI/API smoke
+android/               WebView qobig'i (AndroidX/Kotlin yo'q, depsiz)
+ci/apk.yml             Gradle 8.7 + Android SDK 34 → bozor-copilot.apk → Release
+ci/checks.yml          selftest + gate_matrix + UI/API smoke
 ```
+
+CI fayllari `ci/` ichida turadi, chunki bu sessiyaning GitHub App'ida
+`.github/workflows` ni yozish huquqi yo'q. Yoqish uchun bitta buyruq:
+
+```bash
+mkdir -p .github/workflows && cp ci/*.yml .github/workflows/
+git add -A && git commit -m "ci: workflows yoqildi" && git push origin HEAD
+git tag v1.0.0 && git push origin v1.0.0     # Release'ga APK qo'shiladi
+```
+Yoki Arena'da GitHub ulanishiga `workflows: write` huquqini bering — keyin men
+o'zim ko'chirib, tag qo'yib, yig'ilishini kuzataman.
 
 - `v*` tegi bosilganda APK avtomatik yig'iladi va **Release**ga ilova qilinadi
   (`gh release list` → `bozor-copilot.apk`). Qo'lda: Actions → "Android APK" → Run workflow.

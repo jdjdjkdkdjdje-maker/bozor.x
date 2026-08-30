@@ -1,3 +1,6 @@
+# ⚠️ Bu faylni GitHub ishlashi uchun uni `.github/workflows/` ga qo'yish kerak:
+#    mkdir -p .github/workflows && cp ci/*.yml .github/workflows/ && git add -A && git commit -m ci && git push
+#    (Arena GitHub App'ida `workflows` yozish huquqi yo'q — shuning uchun fayl shu yerda turibdi.)
 name: Android APK
 
 on:
