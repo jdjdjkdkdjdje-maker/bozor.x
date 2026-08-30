@@ -1,0 +1,5 @@
+// BOZOR COPILOT uchun minimal Android qobig'i — tashqi kutubxona (AndroidX/Kotlin) yo'q.
+// App = WebView: ichida xuddi veb-dasturdagi 3 ta bot, Scope, Policy, hisobot ishlaydi.
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}

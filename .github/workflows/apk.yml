@@ -1,0 +1,70 @@
+name: Android APK
+
+on:
+  push:
+    tags: ["v*"]
+    paths: ["android/**", ".github/workflows/apk.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Yig'ish (Gradle + Android SDK)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-34 build-tools;34.0.0"
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "8.7"
+
+      - name: Build debug APK (debug key bilan imzolangan)
+        working-directory: android
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Faylni nomlash
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/bozor-copilot.apk
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bozor-copilot-apk
+          path: out/bozor-copilot.apk
+          if-no-files-found: error
+
+      - name: Release (faqat tag push'da)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: BOZOR COPILOT ${{ github.ref_name }}
+          generate_release_notes: true
+          body: |
+            **APK — Android qobig'i (WebView).** Server manzilini kiritasiz: `http://<kompyuter-ip>:8040`
+            va kompyuterda `python3 server.py` ishlab turishi kerak.
+
+            Ichida: 3 ta bot (RECON · WEB/API · WIN/AD+REPORT) + ordinator + Scope gate + hisobot.
+            Ilova ma'lumotni tashqariga chiqarmaydi — faqat sizning serveringiz bilan gaplashadi.
+
+            ⚠️ O'rnatish: noma'lum manbadan ruxsat bering (Play Store'da emas). Imzo — CI'dagi debug kalit.
+            🔒 Xavfsizlik siyosati Android'da ham bir xil: scope ichida to'liq yordam; zararli dastur,
+            AV/EDR'dan qochish, DoS, begona akkaunt/telefon/WiFi, ma'lumot o'g'irlash — rad etiladi.
+            O'z lab'ingiz/CTF uchun: Policy → `advisory` rejim.
+          files: |
+            out/bozor-copilot.apk
+          fail_on_unmatched_files: true

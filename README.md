@@ -93,6 +93,23 @@ GET  /api/audit?limit=N         gate qarorlari izi
 GET  /api/report.md             hisobot
 ```
 
+## Android (APK) va CI
+
+```
+android/                     WebView qobig'i (AndroidX/Kotlin yo'q, depsiz)
+.github/workflows/apk.yml    Gradle + Android SDK → bozor-copilot.apk → GitHub Release
+.github/workflows/checks.yml selftest + gate_matrix + UI/API smoke
+```
+
+- `v*` tegi bosilganda APK avtomatik yig'iladi va **Release**ga ilova qilinadi
+  (`gh release list` → `bozor-copilot.apk`). Qo'lda: Actions → "Android APK" → Run workflow.
+- Ilova mantiqni o'zida saqlamaydi: birinchi ekranda server manzili
+  (`http://<kompyuter-ip>:8040`) so'raladi — telefon va kompyuter bitta tarmoqda bo'lsin.
+- Menyu: Yangilash · Serverni almashtirish · Hisobot (.md) · Holat (API) · Haqida.
+- Imzo: CI'dagi **debug** kalit (Play Store'ga emas, o'zingizga o'rnatish uchun).
+  O'z kalitingiz bilan: `keytool -genkeypair ...` → `android/keystore.properties`
+  (fayl .gitignore'da) → `app/build.gradle`da `signingConfig`.
+
 ## Nima qasddan yo'q
 
 Virus/trojan/keylogger/RAT yozish, AV/EDR'dan qochish, DoS, firibgarlik,

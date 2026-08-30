@@ -6,3 +6,10 @@ report/
 log/
 nohup.out
 .venv/
+
+# Android imzo kaliti — hech qachon repo'ga tushmasin
+android/keystore.properties
+android/**/*.jks
+android/**/*.keystore
+*.keystore
+*.jks
