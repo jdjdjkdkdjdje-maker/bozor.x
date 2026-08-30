@@ -11,7 +11,8 @@ case "${1:-start}" in
   start)
     if [ -n "$(pid)" ] && kill -0 "$(pid)" 2>/dev/null; then echo "ishlayapti (pid $(pid)) :$PORT"; exit 0; fi
     mkdir -p data log
-    nohup python3 server.py --port "$PORT" > log/server.log 2>&1 &
+    # setsid — jarayon qobiq (session) dan ajratiladi, shunda terminal yopilsa ham yashaydi
+    setsid nohup python3 server.py --port "$PORT" > log/server.log 2>&1 < /dev/null &
     sleep 1.5
     echo "yoqildi: http://localhost:$PORT  (pid $(pid))"
     tail -n 4 log/server.log || true
