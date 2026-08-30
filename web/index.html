@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BOZOR COPILOT · pentest yordamchisi</title>
+<link rel="stylesheet" href="/static/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🛡️</text></svg>" />
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">🛡️</span>
+    <div>
+      <h1>BOZOR COPILOT</h1>
+      <p class="sub">3 botli pentest yordamchisi · faqat <b>authorized</b> engajmentlar uchun</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <div id="scopePill" class="pill warn">scope tekshirilmoqda…</div>
+    <div id="modePill" class="pill">engine</div>
+    <button class="ghost" data-open="scope">Scope</button>
+    <button class="ghost" data-open="findings">Topilmalar</button>
+    <button class="ghost" data-open="audit">Audit</button>
+    <button class="ghost accent2" data-open="orch">⚡ Ordiator</button>
+    <button class="ghost" data-open="prompts">Prompts</button>
+    <button class="ghost" data-open="settings">Sozlamalar</button>
+    <a class="ghost accent" href="/api/report.md" target="_blank">Hisobot ↓</a>
+  </div>
+</header>
+
+<main class="chats" id="chats"></main>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">—</h2>
+    <button class="ghost" id="drawerClose">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<template id="tpl-panel">
+  <section class="panel">
+    <header class="p-head">
+      <div class="p-title">
+        <span class="p-emoji"></span>
+        <div>
+          <h2 class="p-name"></h2>
+          <p class="p-tag"></p>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="ghost p-orch" title="Ushbu matnni ordinatorga (3 botga birdan)">⚡</button>
+        <button class="ghost p-clear" title="Suhbatni tozalash">clear</button>
+      </div>
+    </header>
+    <div class="log"></div>
+    <div class="chips"></div>
+    <form class="composer">
+      <textarea rows="3" placeholder="Buyruq / savol… (Ctrl+Enter = yuborish)"></textarea>
+      <div class="composer-row">
+        <label class="chk"><input type="checkbox" class="attach" /> dalilni faylga yozish</label>
+        <span class="hint"></span>
+        <button class="send" type="submit">Yuborish</button>
+      </div>
+    </form>
+  </section>
+</template>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/
+evidence/
+report/
+log/
+nohup.out
+.venv/
