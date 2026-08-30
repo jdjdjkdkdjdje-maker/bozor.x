@@ -24,7 +24,7 @@ case "${1:-start}" in
   status)
     if [ -n "$(pid)" ] && kill -0 "$(pid)" 2>/dev/null; then
       echo "OK — pid $(pid), port $PORT"
-      curl -s "http://127.0.0.1:$PORT/api/orchestrator" | python3 -c 'import json,sys;d=json.load(sys.stdin);print(f"  scope nishonlari: {d[\'scope_count\']} | imzolangan: {d[\'signed\']} | topilmalar: {d[\'findings\']} | gate: {d[\'gate\']}")'
+      curl -s "http://127.0.0.1:$PORT/api/orchestrator" | python3 scripts/status.py
     else echo "to'xtagan"; fi
     ;;
   test) python3 server.py --selftest ;;
